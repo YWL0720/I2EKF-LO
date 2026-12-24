@@ -1,0 +1,8 @@
+<launch>
+  <!-- The upstream launch files without RViz: one upstream config file, then optional overrides. -->
+  <arg name="config" />
+  <arg name="overrides" />
+  <rosparam command="load" file="$(find i2ekf_lo)/config/$(arg config)" />
+  <rosparam command="load" file="$(arg overrides)" />
+  <node pkg="i2ekf_lo" type="i2ekf_lo_mapping" name="i2ekf_lo_mapping" output="screen" />
+</launch>
